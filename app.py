@@ -9,13 +9,18 @@ import json
 import base64
 
 
+
 if "accumulated_transcript" not in st.session_state:
     st.session_state.accumulated_transcript = ""
 
 API_KEY = os.getenv("SARVAM_API_KEY")
 client = SarvamAI(api_subscription_key=API_KEY)
-
+SECURE_PIN = st.secrets["APP_PIN"]
 st.title("🎙️ Sarvam AI Voice & Reasoning App")
+user_pin = st.text_input("Enter the PIN to access this app:", type="password")
+if user_pin != SECURE_PIN:
+    st.warning("🔒 Please enter the correct PIN to unlock the app.")
+    st.stop()
 st.markdown("Record your voice in an Indian language, process it, and let the AI reason over the input!")
 
 st.sidebar.header("Configuration")
